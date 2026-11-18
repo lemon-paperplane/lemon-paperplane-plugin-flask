@@ -1,0 +1,83 @@
+{
+  "id": "flask",
+  "name": "%plugin.name%",
+  "version": "0.1.0",
+  "vendor": "Lemon Paperplane",
+  "description": "%plugin.description%",
+  "icon": "icons/flask.svg",
+  "category": "framework",
+  "engines": {"paperplane": ">=0.1.0 <0.2.0"},
+  "protocol": 1,
+  "executable": "bin/paperplane-plugin-flask",
+  "dependencies": [{"id": "python"}],
+  "activation": {"facets": ["python"]},
+  "contributes": {
+    "facets": [
+      {"id": "flask", "name": "Flask", "icon": "icons/flask.svg", "category": "framework", "priority": 80}
+    ],
+    "runConfigurationTypes": [
+      {
+        "id": "flask-app",
+        "name": "%run.app%",
+        "icon": "icons/flask.svg",
+        "facets": ["flask"],
+        "options": [
+          {"key": "mode", "title": "%opt.mode%", "type": "select", "default": "flask", "options": [{"value": "flask", "label": "%opt.mode.flask%"}, {"value": "script", "label": "%opt.mode.script%"}], "info": "%opt.mode.info%"},
+          {"key": "app", "title": "%opt.app%", "type": "select", "optionsFrom": "flask.apps", "placeholder": "app", "info": "%opt.app.info%"},
+          {"key": "script", "title": "%opt.script%", "type": "path", "placeholder": "app.py"},
+          {"key": "host", "title": "%opt.host%", "type": "string", "default": "127.0.0.1"},
+          {"key": "port", "title": "%opt.port%", "type": "number", "default": 5000},
+          {"key": "debug", "title": "%opt.debug%", "type": "boolean", "default": true, "info": "%opt.debug.info%"},
+          {"key": "args", "title": "%opt.args%", "type": "string"},
+          {"key": "workingDir", "title": "%opt.workingDir%", "type": "path", "advanced": true},
+          {"key": "envFile", "title": "%opt.envFile%", "type": "path", "default": ".env", "info": "%opt.envFile.info%"},
+          {"key": "env", "title": "%opt.env%", "type": "keyvalue"}
+        ]
+      }
+    ],
+    "ideRunConfigTypes": ["Python.Flask"],
+    "urlPatterns": [
+      {"hint": "Running on", "pattern": "Running on (https?://(?:127\\.0\\.0\\.1|localhost):\\d+)", "ready": true, "facets": ["flask"]},
+      {"hint": "Running on", "pattern": "Running on (https?)://0\\.0\\.0\\.0:(\\d+)", "url": "{1}://127.0.0.1:{2}", "ready": true, "facets": ["flask"]}
+    ],
+    "diagnostics": [
+      {
+        "id": "flask.airplay-port",
+        "hint": "AirPlay Receiver",
+        "pattern": "AirPlay Receiver",
+        "severity": "error",
+        "title": "%diag.airplay.title%",
+        "message": "%diag.airplay.message%",
+        "facets": ["flask"],
+        "fixes": [{"id": "port", "title": "%fix.port5001%", "kind": "setRunOption", "params": {"key": "port", "value": "5001"}, "recommended": true}]
+      },
+      {
+        "id": "flask.port-in-use",
+        "hint": "is in use by another program",
+        "pattern": "Port (\\d+) is in use by another program",
+        "severity": "error",
+        "title": "%diag.portInUseCapture.title%",
+        "facets": ["flask"],
+        "fixes": [{"id": "kill", "title": "%fix.killPortCapture%", "kind": "killPort", "params": {"port": "{1}"}}]
+      },
+      {
+        "id": "flask.no-app",
+        "hint": "Could not locate a Flask application",
+        "pattern": "Could not locate a Flask application|Failed to find Flask application or factory",
+        "severity": "error",
+        "title": "%diag.noApp.title%",
+        "message": "%diag.noApp.message%",
+        "facets": ["flask"],
+        "fixes": [{"id": "reimport", "title": "%fix.reimport%", "kind": "reimport"}]
+      },
+      {
+        "id": "flask.import-error",
+        "hint": "an ImportError was raised",
+        "pattern": "While importing '([^']+)', an ImportError was raised",
+        "severity": "error",
+        "title": "%diag.importError.title%",
+        "facets": ["flask"]
+      }
+    ]
+  }
+}

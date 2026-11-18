@@ -1,0 +1,40 @@
+{
+  "plugin.name": "Flask",
+  "plugin.description": "识别 Flask 应用，用 flask run 运行",
+  "run.app": "Flask",
+
+  "opt.mode": "启动方式",
+  "opt.mode.flask": "flask run",
+  "opt.mode.script": "运行入口脚本",
+  "opt.mode.info": "入口脚本在 app.run 之前还做了初始化（建表、注册蓝图、socketio.run）时，用「运行入口脚本」。",
+  "opt.app": "应用",
+  "opt.app.info": "传给 flask --app 的值：模块名（自动找 app 变量或 create_app 工厂），或 模块:变量。",
+  "opt.script": "入口脚本",
+  "opt.host": "监听地址",
+  "opt.port": "端口",
+  "opt.debug": "调试模式",
+  "opt.debug.info": "代码变化自动重载，出错时显示调试页。",
+  "opt.args": "附加参数",
+  "opt.workingDir": "工作目录",
+  "opt.envFile": "环境变量文件",
+  "opt.envFile.info": "启动前读取的 .env 文件，相对模块目录；留空则不读。",
+  "opt.env": "环境变量",
+
+  "info.framework": "框架",
+
+  "err.noScript": "没有指定入口脚本",
+  "err.noApp": "没有找到 Flask 应用，请在运行配置里填写「应用」",
+
+  "diag.portInUse.title": "端口 {0} 已被占用",
+  "diag.portInUseCapture.title": "端口 {1} 已被占用",
+  "diag.airplay.title": "端口被 macOS 隔空播放接收器占用",
+  "diag.airplay.message": "macOS 的隔空播放接收器默认监听 5000 端口。换一个端口，或在系统设置里关闭隔空播放接收器。",
+  "diag.noApp.title": "找不到 Flask 应用",
+  "diag.noApp.message": "检查运行配置里的「应用」，或在 .flaskenv 里设置 FLASK_APP。",
+  "diag.importError.title": "导入 {1} 时出错",
+
+  "fix.killPortCapture": "结束占用端口 {1} 的进程",
+  "fix.usePort": "改用端口 {0}",
+  "fix.port5001": "改用端口 5001",
+  "fix.reimport": "重新识别应用"
+}

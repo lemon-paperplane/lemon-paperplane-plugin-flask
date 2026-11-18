@@ -1,0 +1,40 @@
+{
+  "plugin.name": "Flask",
+  "plugin.description": "Detect Flask applications and run them with flask run",
+  "run.app": "Flask",
+
+  "opt.mode": "Start with",
+  "opt.mode.flask": "flask run",
+  "opt.mode.script": "Entry script",
+  "opt.mode.info": "Use Entry script when the script does setup before app.run (creating tables, registering blueprints, socketio.run).",
+  "opt.app": "Application",
+  "opt.app.info": "Value for flask --app: a module (Flask finds the app variable or a create_app factory), or module:variable.",
+  "opt.script": "Entry script",
+  "opt.host": "Host",
+  "opt.port": "Port",
+  "opt.debug": "Debug mode",
+  "opt.debug.info": "Reload on code changes and show the debugger page on errors.",
+  "opt.args": "Extra arguments",
+  "opt.workingDir": "Working directory",
+  "opt.envFile": "Env file",
+  "opt.envFile.info": ".env file loaded before start, relative to the module directory; leave empty to skip.",
+  "opt.env": "Environment variables",
+
+  "info.framework": "Framework",
+
+  "err.noScript": "No entry script specified",
+  "err.noApp": "No Flask application found; set Application in the run configuration",
+
+  "diag.portInUse.title": "Port {0} is already in use",
+  "diag.portInUseCapture.title": "Port {1} is already in use",
+  "diag.airplay.title": "The port is taken by the macOS AirPlay Receiver",
+  "diag.airplay.message": "macOS AirPlay Receiver listens on port 5000 by default. Use another port, or turn off AirPlay Receiver in System Settings.",
+  "diag.noApp.title": "Flask application not found",
+  "diag.noApp.message": "Check Application in the run configuration, or set FLASK_APP in .flaskenv.",
+  "diag.importError.title": "Error while importing {1}",
+
+  "fix.killPortCapture": "Stop the process on port {1}",
+  "fix.usePort": "Use port {0}",
+  "fix.port5001": "Use port 5001",
+  "fix.reimport": "Detect the application again"
+}
