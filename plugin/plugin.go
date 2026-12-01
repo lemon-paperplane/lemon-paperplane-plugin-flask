@@ -1,4 +1,4 @@
-// Package flask 是 Lemon Paperplane 的 Flask 插件：识别 Flask 应用（Flask(__name__) 实例或 create_app 工厂），
+// Package flask 是 LemonPaperplane 的 Flask 插件：识别 Flask 应用（Flask(__name__) 实例或 create_app 工厂），
 // 用 flask run 运行（或直接运行自己调用 app.run 并做了额外初始化的入口脚本），诊断常见报错。
 // 解释器与虚拟环境由 python 插件负责（服务 resolveEnv）。
 package flask
